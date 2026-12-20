@@ -8,3 +8,7 @@
 .pio/
 .vscode/
 *.bin
+
+# copii descarcate (licente diferite) - doar local; indexul DOCUMENTATIE.md se poate urca
+documentatie/*
+!documentatie/DOCUMENTATIE.md
