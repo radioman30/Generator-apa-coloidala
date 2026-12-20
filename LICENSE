@@ -20,7 +20,3 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
----
-This MIT license covers everything in this repository EXCEPT the folders
-`originale/` and `traducere/`, which are third-party works or derivatives of them
-and remain under CC BY-NC-SA 3.0 (see originale/README.md and traducere/LICENTA.md).
