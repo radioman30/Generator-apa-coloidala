@@ -1,7 +1,9 @@
-# materiale terte: raman doar local
+# materialele terte descarcate raman doar local; copiile licentiate sunt in originale/
 *.zip
 *.pdf
-MiniKSMonsterEX-master/
+!originale/**/*.zip
+!originale/**/*.pdf
+/MiniKSMonsterEX-master/
 # build
 .pio/
 .vscode/

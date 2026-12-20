@@ -12,6 +12,7 @@ Proiectul a pornit de la studiul generatoarelor existente (MiniKSMonster, Silver
 | [`AgGen_D1mini/schema_fritzing.html`](AgGen_D1mini/schema_fritzing.html) | cablajul în stil Fritzing (descarcă fișierul și deschide-l în browser) |
 | [`CERCETARE.md`](CERCETARE.md) | principiul (legea lui Faraday, timpi calculați), hardware-ul MiniKSMonster descifrat, comparația proiectelor |
 | [`ANALIZA_SOFTWARE.md`](ANALIZA_SOFTWARE.md) | verificarea algoritmului din MiniKSMonsterEX/HDT și Silverino: 9 probleme găsite, între care testul de apă cu unități greșite și `delay()` în întrerupere |
+| [`originale/`](originale) | proiectele originale studiate, neschimbate: MiniKSMonsterEX (sketch, schemă, cablaje, Gerber), MiniKSMonsterHDT, Silverino (CC BY-NC-SA 3.0, vezi `originale/README.md`) |
 | [`traducere/`](traducere) | traduceri în română ale documentației și ale sketch-ului MiniKSMonsterEX (CC BY-NC-SA 3.0, vezi `traducere/LICENTA.md`) |
 
 ## Pe scurt
