@@ -31,3 +31,8 @@ Stadiu: firmware-ul rulează pe un D1 mini (pagina și setările verificate). Mo
 - Pe placă sunt **până la ~60 V c.c.** Curentul e limitat, dar nu atinge electrozii cât rulează.
 - Concentrația afișată e **calculată** (legea lui Faraday), nu măsurată, și e o limită superioară.
 - Argintul coloidal **nu e aprobat ca medicament** (FDA, 21 CFR 310.548) și nu e permis în suplimente alimentare în UE. Consumul repetat poate produce **argirie**, o colorare gri-albăstruie ireversibilă a pielii. Proiectul este un exercițiu de electronică și măsurare, nu un sfat medical.
+
+## Licență
+
+- **Proiectul AgGen** (`AgGen_D1mini/`: schemă, firmware, documentație), `CERCETARE.md` și `ANALIZA_SOFTWARE.md` sunt sub licența **MIT** (`LICENSE`). Oricine le poate folosi, modifica și distribui, inclusiv comercial, cu păstrarea notei de copyright.
+- **`originale/` și `traducere/`** sunt lucrări ale altor autori, sau traduceri ale lor, și rămân sub **CC BY-NC-SA 3.0**: cu atribuire, fără folosire comercială.
