@@ -1,0 +1,8 @@
+# materiale terte: raman doar local
+*.zip
+*.pdf
+MiniKSMonsterEX-master/
+# build
+.pio/
+.vscode/
+*.bin

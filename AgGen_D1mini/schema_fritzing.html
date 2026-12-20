@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Generator argint coloidal: cablaj</title>
+<meta name="claude:search" content="Schemă de cablaj în stil Fritzing pentru un generator de argint coloidal cu Wemos D1 mini (ESP8266): sursă de ~60 V din două convertoare NMA0515DC, limitator de curent LR12, releu de inversare a polarității, INA226 pentru măsurarea curentului, OLED, buzzer și buton. Atingi un fir sau un pin ca să vezi toată rețeaua lui; sub desen e lista firelor.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;
+  --bg:light-dark(#E9ECEA,#15191C);--ws:light-dark(#F7F8F6,#1D2226);--grid:light-dark(#E4E8E3,#252B30);
+  --ink:light-dark(#1C2329,#DCE3E8);--muted:light-dark(#5B6770,#93A1AA);--rule:light-dark(#CDD4CF,#2E363D);
+  --accent:light-dark(#B3261E,#FF8A7A);--panel:light-dark(#FFFFFF,#20262B)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans",system-ui,"Segoe UI",sans-serif;overflow-x:clip}
+header,section{max-width:1240px;margin:0 auto;padding:0 16px}
+header{padding-top:24px;padding-bottom:14px;display:grid;gap:6px}
+h1{font:700 2.1rem/1.08 "IBM Plex Sans",sans-serif;margin:0}
+h2{font:700 1.35rem/1.2 "IBM Plex Sans",sans-serif;margin:0 0 10px}
+p{margin:0;max-width:72ch}
+.lead{color:var(--muted)}
+.wrap{max-width:1540px;margin:0 auto;padding:0 8px}
+.stage{overflow:auto;border:1px solid var(--rule);border-radius:6px;background-color:var(--ws);
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:20px 20px}
+#bb{display:block;width:100%;min-width:1060px;height:auto}
+.hvz{font:700 13px "IBM Plex Sans",sans-serif;fill:#C62828}
+.info{position:sticky;top:0;z-index:5;background:var(--panel);border:1px solid var(--rule);border-radius:6px;padding:10px 14px;margin:0 0 8px;display:flex;gap:14px;align-items:center;flex-wrap:wrap;min-height:54px}
+.info b{font-family:"IBM Plex Mono",monospace}
+.sw{display:inline-block;width:26px;height:10px;border-radius:5px;vertical-align:middle;box-shadow:0 0 0 1.5px rgba(0,0,0,.35) inset}
+.info .ends{color:var(--muted);font-size:14px}
+button.clr{margin-left:auto;font:600 14px "IBM Plex Sans",sans-serif;padding:8px 14px;min-height:40px;border-radius:6px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);cursor:pointer}
+button.clr:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:12px;margin:18px 0 26px}
+.notes div{background:var(--panel);border:1px solid var(--rule);border-radius:6px;padding:12px 14px;font-size:15px}
+.notes b{color:var(--accent)}
+table{width:100%;border-collapse:collapse;font-size:14px;background:var(--panel);border:1px solid var(--rule);border-radius:6px}
+th,td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-weight:600;color:var(--muted)}
+td.n{font:600 13px "IBM Plex Mono",monospace;white-space:nowrap}
+td.c{font-family:"IBM Plex Mono",monospace;font-size:13px}
+tr{cursor:pointer}tr.hl td{background:light-dark(#FFF4D6,#3A3220)}
+footer{max-width:1240px;margin:0 auto;padding:22px 16px 40px;color:var(--muted);font-size:14px}
+.wire{cursor:pointer}
+.wire path{fill:none;stroke-linecap:round;stroke-linejoin:round}
+svg.focus .wire:not(.on),svg.focus .lead:not(.on){opacity:.13}
+.pl{font:11px "IBM Plex Mono",monospace;fill:#fff}
+.pld{font:11px "IBM Plex Mono",monospace;fill:#1C2329}
+.ptitle{font:700 14px "IBM Plex Sans",sans-serif;fill:#fff}
+.note{font:600 12px "IBM Plex Sans",sans-serif;fill:var(--accent)}
+.lbl{font:600 12px "IBM Plex Mono",monospace;fill:var(--ink);paint-order:stroke;stroke:light-dark(#F7F8F6,#1D2226);stroke-width:3px;stroke-linejoin:round}
+.pin{cursor:pointer}
+@media(max-width:600px){h1{font-size:1.7rem}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px}.stack td{display:flow-root;border:0;padding:3px 10px;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--muted)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header>
+  <h1>Generator de argint coloidal: cablajul pe module</h1>
+  <p class="lead">Wemos D1 mini (ESP8266), sursă de ~60 V din două convertoare NMA0515DC, limitator de curent LR12, releu de inversare a polarității și INA226 pentru curent, desenate ca în vederea breadboard din Fritzing. Atinge un fir sau un pin: se aprinde toată rețeaua lui. Pinii sunt cei din <code>firmware/src/config.h</code>.</p>
+</header>
+
+<div class="wrap">
+  <div class="info" id="info"><span>Atinge un fir sau un pin ca să vezi rețeaua.</span></div>
+  <div class="stage"><svg id="bb" viewBox="0 0 1500 1000" role="img" aria-label="Cablajul generatorului: sus zona de 60 V cu convertoarele, limitatorul, releul și vasul cu electrozi; jos placa de test cu D1 mini, INA226, OLED, tranzistoarele, buzzerul și butonul"></svg></div>
+</div>
+
+<section>
+  <div class="notes">
+    <div><b>Zona roșie are până la ~60 V.</b> Curentul e limitat de LR12 la ~5,5 mA, dar nu atinge electrozii și firele cât rulează. Lasă 2–3 mm între pistele de 60 V și restul plăcii.</div>
+    <div><b>Sursa de 60 V:</b> două NMA0515DC (5 V → ±15 V, izolate) cu ieșirile în serie: −Vout al primului la GND, +Vout al primului la −Vout al celui de-al doilea. Pinii 0V nu se leagă. Verifică numerotarea pinilor în foaia de catalog Murata, după capsulă (DIP sau SIP).</div>
+    <div><b>Limitatorul LR12</b> lucrează ca sursă de curent: IN de la 60 V, rezistorul între OUT și ADJ, iar sarcina pleacă din ADJ. Curentul e I = 1,2 V / R: 220 Ω → 5,5 mA; 120 Ω → 10 mA, dar atunci LR12 se încălzește (până la ~0,5 W). Ordinea pinilor TO-92 se verifică în foaia de catalog.</div>
+    <div><b>INA226:</b> scoate șuntul R100 (0,1 Ω) de pe modul și pune în loc 4,7 Ω (1 % sau mai bun). Măsoară până la 17 mA cu pas de ~0,5 µA. Modulul stă pe linia de întoarcere, aproape de GND, pentru că suportă maxim 36 V. Alimentarea e la 3,3 V.</div>
+    <div><b>Releul</b>, de 5 V cu 2 contacte inversoare (de exemplu HK19F-DC5V-SHG sau Omron G5V-2), e legat în cruce: în repaus E1 e plus, iar cu releul atras E2 e plus. Firmware-ul oprește sursa 0,4 s înainte de fiecare comutare.</div>
+    <div><b>Pornire sigură:</b> R2 (100k) ține IRLZ44N blocat și R6 (10k) ține releul liber cât timp ESP8266 pornește. Butonul de pe D3 ținut apăsat la alimentare pune placa în modul de programare; asta e normal.</div>
+    <div><b>Tensiunea</b> se citește pe A0 prin 6,8 MΩ (D1 mini are deja 220k/100k pe A0), până la ~71 V. Calibrarea se face din pagină: scrii valoarea citită cu multimetrul.</div>
+  </div>
+
+  <h2>Lista firelor, pe rețele</h2>
+  <table class="stack" id="tbl"><thead><tr><th>Rețea</th><th>Fir</th><th>De la</th><th>La</th></tr></thead><tbody></tbody></table>
+</section>
+<footer>Desen orientativ în stil Fritzing: plăcile nu sunt la scară, iar firele arată legăturile, nu traseul exact. Vasul cu electrozi e desenat doar ca indicație. Lista de componente și pașii de punere în funcțiune sunt în <code>README.md</code>.</footer>
+
+<script>
+{
+const svg=document.getElementById('bb');
+const P={};
+let out='',top='';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function reg(part,label,id,x,y,d,lbl){P[part+'.'+id]={x,y,d,name:label+' '+(lbl??id)};}
+function hole(x,y,id,col='#D9B44A'){return `<g class="pin" data-pin="${id}"><circle cx="${x}" cy="${y}" r="6" fill="${col}" stroke="#7A6220" stroke-width="1.2"/><circle cx="${x}" cy="${y}" r="2.2" fill="#2B2B2B"/></g>`;}
+function vlabel(x,y,t,down){return `<text class="pl" text-anchor="${down?'end':'start'}" transform="translate(${x+4},${y}) rotate(-90)">${esc(t)}</text>`;}
+function title(x,y,t,cls='ptitle',a='start'){return `<text class="${cls}" x="${x}" y="${y}" text-anchor="${a}">${esc(t)}</text>`;}
+/* rand de pini: pins=[[id,x,eticheta,folosit]], y = randul, d = directia firului */
+function pinRow(part,label,pins,y,d,lblBelow){let s='';pins.forEach(([id,x,t,used=true])=>{reg(part,label,id,x,y,d,t);s+=hole(x,y,part+'.'+id,used?'#D9B44A':'#8E959B')+`<text class="lbl" x="${x}" y="${lblBelow?y+20:y-12}" text-anchor="middle" style="font-size:10px">${esc(t)}</text>`;});return s;}
+
+/* ---------- zona de 60 V ---------- */
+function hvZone(){return `<rect x="40" y="26" width="1420" height="312" rx="8" fill="rgba(229,57,53,.06)" stroke="#E53935" stroke-width="2" stroke-dasharray="10 6"/><text class="hvz" x="56" y="48">⚡ zona de ~60 V</text>`;}
+
+/* ---------- placa de test cu sine ---------- */
+const RAIL={'5V':{y:388,c:'#E53935',n:'+5V',d:'d'},'G':{y:406,c:'#3A3A3A',n:'GND',d:'d'},'3V3':{y:954,c:'#F57C00',n:'+3V3',d:'u'},'G2':{y:972,c:'#3A3A3A',n:'GND',d:'u'}};
+function board(){
+  let s=`<rect x="40" y="368" width="1420" height="622" rx="6" fill="#D8C39A" stroke="#A88E5E" stroke-width="1.5"/>`;
+  let d='';for(let x=60;x<1450;x+=20)for(let y=430;y<940;y+=20)d+=`M${x},${y}h0.01`;
+  s+=`<path d="${d}" stroke="#B69E70" stroke-width="5" stroke-linecap="round"/>`;
+  for(const r of Object.values(RAIL))s+=`<rect x="60" y="${r.y-4}" width="1380" height="8" rx="2" fill="#C98B4B" stroke="#9C6630"/><line x1="60" y1="${r.y}" x2="1440" y2="${r.y}" stroke="${r.c}" stroke-width="2" opacity=".85"/>`;
+  s+=`<text class="lbl" x="56" y="392" text-anchor="end" style="font-size:11px">+5V</text><text class="lbl" x="56" y="410" text-anchor="end" style="font-size:11px">GND</text><text class="lbl" x="56" y="958" text-anchor="end" style="font-size:11px">+3V3</text><text class="lbl" x="56" y="976" text-anchor="end" style="font-size:11px">GND</text>`;
+  return s+title(1456,986,'placă de test','lbl','end');
+}
+function railPin(ref){const [k,x,dd]=ref.slice(5).split(/[@:]/);const r=RAIL[k];return {x:+x,y:r.y,d:dd||r.d,name:'șina '+r.n+(k==='G2'||k==='3V3'?' (jos)':' (sus)')};}
+
+/* ---------- convertoare NMA0515DC ---------- */
+function nma(id,x0){
+  let s=`<rect x="${x0}" y="130" width="160" height="70" rx="3" fill="#1E1E1E"/><text class="pl" x="${x0+80}" y="160" text-anchor="middle" style="font-weight:600">NMA0515DC</text><text class="pl" x="${x0+80}" y="176" text-anchor="middle" style="font-size:10px">5 V → ±15 V izolat</text>`;
+  s+=pinRow(id,id+' NMA0515DC',[['VOm',x0+20,'−Vout'],['V0',x0+80,'0V',false],['VOp',x0+140,'+Vout']],118,'u',false);
+  s+=pinRow(id,id+' NMA0515DC',[['VIm',x0+40,'−Vin'],['VIp',x0+120,'+Vin']],212,'d',true);
+  return s+title(x0+80,250,id,'lbl','middle');
+}
+
+/* ---------- LR12 (TO-92) ---------- */
+function lr12(){
+  let s=`<path d="M772,170 v-28 a28,28 0 0 1 56,0 v28 z" fill="#1E1E1E"/><text class="pl" x="800" y="160" text-anchor="middle" style="font-size:10px">LR12</text>`;
+  [['IN',782],['ADJ',800],['OUT',818]].forEach(([n,x])=>{s+=`<line x1="${x}" y1="170" x2="${x}" y2="190" stroke="#9AA2A9" stroke-width="2.4"/>`;reg('U3','U3 LR12',n,x,190,'d',n);s+=hole(x,190,'U3.'+n);});
+  s+=`<text class="lbl" x="800" y="104" text-anchor="middle">U3 LR12N3-G</text><text class="lbl" x="776" y="214" text-anchor="end" style="font-size:10px">IN</text><text class="lbl" x="800" y="214" text-anchor="middle" style="font-size:10px">ADJ</text><text class="lbl" x="826" y="214" text-anchor="start" style="font-size:10px">OUT</text>`;
+  return s;
+}
+
+/* ---------- releu DPDT ---------- */
+function relay(){
+  let s=`<rect x="960" y="90" width="230" height="120" rx="4" fill="#1F4E8C" stroke="#123361" stroke-width="2"/><text class="pl" x="1075" y="140" text-anchor="middle" style="font-weight:600">K1 releu 5 V</text><text class="pl" x="1075" y="156" text-anchor="middle" style="font-size:10px">2 contacte inversoare</text>`;
+  s+=pinRow('K1','K1 releu',[['COM1',980,'COM1'],['NC1',1018,'NC1'],['NO1',1056,'NO1'],['COM2',1094,'COM2'],['NC2',1132,'NC2'],['NO2',1170,'NO2']],78,'u',false);
+  s+=pinRow('K1','K1 releu',[['A1',990,'bobină +'],['A2',1060,'bobină −']],222,'d',true);
+  return s;
+}
+
+/* ---------- borne + vas cu electrozi ---------- */
+function jar(){
+  let s=`<rect x="1226" y="118" width="40" height="84" rx="3" fill="#2E7D32" stroke="#1B4D1E"/>`;
+  [['E1',140],['E2',180]].forEach(([n,y])=>{reg('X1','X1 borne',n,1226,y,'l','electrod '+n);s+=`<g class="pin" data-pin="X1.${n}"><circle cx="1246" cy="${y}" r="9" fill="#C9CED3" stroke="#7E868D"/><line x1="1240" y1="${y}" x2="1252" y2="${y}" stroke="#555" stroke-width="2"/></g>`;});
+  s+=title(1246,110,'X1','lbl','middle');
+  s+=`<path d="M1290,80 v210 a14,14 0 0 0 14,14 h112 a14,14 0 0 0 14,-14 v-210" fill="rgba(120,170,220,.12)" stroke="#8AA7C2" stroke-width="2.5"/><rect x="1292" y="150" width="136" height="152" fill="rgba(90,150,215,.28)"/>`;
+  s+=`<rect x="1326" y="70" width="8" height="200" rx="3" fill="#D8DDE2" stroke="#8D959C"/><rect x="1386" y="70" width="8" height="200" rx="3" fill="#D8DDE2" stroke="#8D959C"/>`;
+  s+=`<path d="M1266,140 C1290,140 1305,60 1330,64" fill="none" stroke="#C0C6CC" stroke-width="3"/><path d="M1266,180 C1300,180 1350,40 1390,64" fill="none" stroke="#7F8C98" stroke-width="3"/>`;
+  s+=`<text class="lbl" x="1330" y="322" text-anchor="middle">E1</text><text class="lbl" x="1390" y="322" text-anchor="middle">E2</text><text class="lbl" x="1360" y="58" text-anchor="middle" style="font-size:10px">argint 999,9</text><text class="lbl" x="1360" y="230" text-anchor="middle" style="font-size:10px">apă distilată</text>`;
+  return s;
+}
+
+/* ---------- Wemos D1 mini, USB in dreapta ---------- */
+function d1(){
+  let s=`<rect x="100" y="640" width="300" height="130" rx="6" fill="#1D5FA8" stroke="#0F3B6B" stroke-width="2"/><rect x="400" y="685" width="30" height="40" rx="4" fill="#C9CED3" stroke="#7E868D"/><text class="pl" x="392" y="709" text-anchor="end" style="font-size:9.5px">USB</text>`;
+  s+=`<rect x="150" y="682" width="120" height="46" rx="2" fill="#B8BEC4"/><text class="pld" x="210" y="702" text-anchor="middle" style="font-weight:600">Wemos D1 mini</text><text class="pld" x="210" y="718" text-anchor="middle">ESP8266</text>`;
+  const T=[['TX','TX',0],['RX','RX',0],['D1','D1 · SCL'],['D2','D2 · SDA'],['D3','D3 · buton'],['D4','D4 · LED',0],['G','GND'],['5V','5V']];
+  const B=[['RST','RST',0],['A0','A0 · tensiune'],['D0','D0',0],['D5','D5 · START'],['D6','D6 · releu'],['D7','D7',0],['D8','D8 · buzzer'],['3V3','3V3']];
+  T.forEach(([id,t,u=1],i)=>{const x=130+30*i;reg('D','D1 mini',id,x,654,'u',t);s+=hole(x,654,'D.'+id,u?'#D9B44A':'#8E959B')+`<text class="pl" x="${x}" y="674" text-anchor="middle" style="font-size:10px">${id}</text>`;});
+  B.forEach(([id,t,u=1],i)=>{const x=130+30*i;reg('D','D1 mini',id,x,756,'d',t);s+=hole(x,756,'D.'+id,u?'#D9B44A':'#8E959B')+`<text class="pl" x="${x}" y="744" text-anchor="middle" style="font-size:10px">${id}</text>`;});
+  return s;
+}
+
+/* ---------- INA226 si OLED ---------- */
+function ina(){
+  let s=`<rect x="780" y="700" width="180" height="130" rx="5" fill="#5E2B8C" stroke="#3A1858" stroke-width="2"/><text class="pl" x="870" y="760" text-anchor="middle" style="font-weight:600">U2 INA226</text><text class="pl" x="870" y="776" text-anchor="middle" style="font-size:10px">adresa 0x40</text>`;
+  s+=`<rect x="796" y="694" width="132" height="14" rx="3" fill="#2E7D32"/>`;
+  s+=pinRow('U2','U2 INA226',[['INP',810,'IN+'],['INM',860,'IN−'],['VBS',910,'VBS']],690,'u',false);
+  s+=pinRow('U2','U2 INA226',[['VCC',800,'VCC'],['GND',830,'GND'],['SCL',860,'SCL'],['SDA',890,'SDA'],['ALE',920,'ALE',false]],842,'d',true);
+  return s;
+}
+function oled(){
+  let s=`<rect x="1020" y="700" width="160" height="130" rx="5" fill="#1A1A1A" stroke="#000" stroke-width="2"/><rect x="1034" y="714" width="132" height="70" fill="#0B2A3A"/><text x="1100" y="745" text-anchor="middle" style="font:11px 'IBM Plex Mono',monospace;fill:#7FD3FF">RULEAZA A</text><text x="1100" y="764" text-anchor="middle" style="font:11px 'IBM Plex Mono',monospace;fill:#7FD3FF">4.2 / 10 ppm</text>`;
+  s+=pinRow('U4','U4 OLED',[['GND',1040,'GND'],['VCC',1070,'VCC'],['SCL',1100,'SCL'],['SDA',1130,'SDA']],842,'d',true);
+  return s+title(1020,692,'U4 OLED 0,96″ (opțional)','lbl');
+}
+
+/* ---------- TO-220 / TO-92 pe placa ---------- */
+function to220(){
+  let s=`<rect x="416" y="432" width="68" height="18" rx="2" fill="#B8BEC4" stroke="#7E868D"/><circle cx="450" cy="441" r="5" fill="#7E868D"/><rect x="420" y="450" width="60" height="46" rx="2" fill="#1E1E1E"/><text class="pl" x="450" y="478" text-anchor="middle" style="font-size:10px">IRLZ44N</text>`;
+  [['G',430],['D',450],['S',470]].forEach(([n,x])=>{s+=`<line x1="${x}" y1="496" x2="${x}" y2="514" stroke="#9AA2A9" stroke-width="2.4"/>`;reg('Q1','Q1 IRLZ44N',n,x,514,'d',{G:'poartă',D:'drenă',S:'sursă'}[n]);s+=hole(x,514,'Q1.'+n)+`<text class="pld" x="${x+9}" y="530" style="font-size:10px">${n}</text>`;});
+  return s+title(416,424,'Q1','lbl');
+}
+function to92(id,name,legs,x0){
+  let s=`<path d="M${x0-22},500 v-22 a22,22 0 0 1 44,0 v22 z" fill="#1E1E1E"/><text class="pl" x="${x0}" y="492" text-anchor="middle" style="font-size:9px">${name}</text>`;
+  legs.forEach(([n,dx,t])=>{const x=x0+dx;s+=`<line x1="${x}" y1="500" x2="${x}" y2="514" stroke="#9AA2A9" stroke-width="2.4"/>`;reg(id,id+' '+name,n,x,514,'d',t);s+=hole(x,514,id+'.'+n)+`<text class="pld" x="${x+8}" y="530" style="font-size:10px">${n}</text>`;});
+  return s+title(x0-22,450,id,'lbl');
+}
+
+/* ---------- buzzer si buton ---------- */
+function buzzer(){
+  let s=`<circle cx="1300" cy="716" r="30" fill="#1E1E1E"/><circle cx="1300" cy="716" r="6" fill="#444"/><text class="pl" x="1300" y="738" text-anchor="middle" style="font-size:9px">piezo</text>`;
+  s+=pinRow('BZ','BZ1 piezo',[['P',1288,'+'],['M',1312,'−']],760,'d',true);
+  return s+title(1300,678,'BZ1','lbl','middle');
+}
+function button(){
+  let s=`<rect x="1356" y="786" width="48" height="40" rx="3" fill="#2B2B2B"/><circle cx="1380" cy="806" r="12" fill="#C0392B"/>`;
+  s+=pinRow('S1','S1 buton Start/Stop',[['A',1366,'a'],['B',1394,'b']],840,'d',true);
+  return s+title(1380,778,'S1 Start/Stop','lbl','middle');
+}
+
+/* ---------- componente cu doua terminale ---------- */
+const BANDS={'100Ω':['#8B4513','#111','#8B4513'],'220Ω':['#E53935','#E53935','#8B4513'],'1k':['#8B4513','#111','#E53935'],'10k':['#8B4513','#111','#F57C00'],'100k':['#8B4513','#111','#F2C200'],'220k':['#E53935','#E53935','#F2C200'],'6,8MΩ':['#1F6FD1','#8C8C8C','#2E9E44'],'4,7Ω':['#F2C200','#7B3FB5','#C9A227']};
+function body(x,y,horiz,kind,val){
+  if(kind==='r'){let s=horiz?`<rect x="${x-15}" y="${y-6}" width="30" height="12" rx="5" fill="#E3CFA0" stroke="#A88E5E"/>`:`<rect x="${x-6}" y="${y-15}" width="12" height="30" rx="5" fill="#E3CFA0" stroke="#A88E5E"/>`;
+    (BANDS[val]||[]).forEach((c,i)=>s+=horiz?`<rect x="${x-10+i*6}" y="${y-6}" width="3" height="12" fill="${c}"/>`:`<rect x="${x-6}" y="${y-10+i*6}" width="12" height="3" fill="${c}"/>`);return s;}
+  if(kind==='film')return `<rect x="${x-9}" y="${y-15}" width="18" height="30" rx="3" fill="#C0392B" stroke="#7E2419"/>`;
+  if(kind==='el')return `<rect x="${x-11}" y="${y-18}" width="22" height="36" rx="5" fill="#1F3F8F" stroke="#132A61"/><rect x="${x+4}" y="${y-18}" width="5" height="36" fill="#9DB3E6"/>`;
+  if(kind==='zd')return `<rect x="${x-6}" y="${y-13}" width="12" height="26" rx="3" fill="#2B2B2B"/><rect x="${x-6}" y="${y-13}" width="12" height="5" fill="#DADADA"/>`;
+  if(kind==='dio')return `<rect x="${x-5}" y="${y-11}" width="10" height="22" rx="3" fill="#E8833A" opacity=".9"/><rect x="${x-5}" y="${y-11}" width="10" height="4" fill="#111"/>`;
+  if(kind==='ptc')return `<ellipse cx="${x}" cy="${y}" rx="11" ry="13" fill="#E7B416" stroke="#A47E0A"/>`;
+  return `<ellipse cx="${x}" cy="${y}" rx="8" ry="10" fill="#E7B416" stroke="#A47E0A"/>`;
+}
+function part2(id,val,kind,x1,y1,x2,y2,lab=[],la='capăt 1',lb='capăt 2'){
+  const horiz=y1===y2,mx=(x1+x2)/2,my=(y1+y2)/2;
+  let s=`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#9AA2A9" stroke-width="2.4"/>`+body(mx,my,horiz,kind,val);
+  s+=`<circle cx="${x1}" cy="${y1}" r="3" fill="#9AA2A9"/><circle cx="${x2}" cy="${y2}" r="3" fill="#9AA2A9"/>`;
+  const [tx,ty,a]=lab.length?lab:(horiz?[mx,my-14,'middle']:[mx+14,my+4,'start']);
+  s+=`<text class="lbl" x="${tx}" y="${ty}" text-anchor="${a}">${id} ${esc(val)}</text>`;
+  reg(id,id+' '+val,'a',x1,y1,horiz?'l':'u',la);reg(id,id+' '+val,'b',x2,y2,horiz?'r':'d',lb);
+  return s;
+}
+
+out+=hvZone()+board()+nma('PS1',90)+nma('PS2',310)+lr12()+relay()+jar()+d1()+ina()+oled()+to220();
+out+=to92('Q2','BC337',[['C',-15,'colector'],['B',0,'bază'],['E',15,'emitor']],620);
+out+=buzzer()+button();
+out+=part2('F1','0,5 A','ptc',230,262,230,322,[216,300,'end'],'spre convertoare','spre +5V');
+out+=part2('C1','100µF','el',300,262,300,322,[314,300,'start'],'+','−');
+out+=part2('C2','1µF 100V','film',540,140,540,200,[540,224,'middle'],'sus (60 V)','jos (GND)');
+out+=part2('R3','220k','r',620,140,620,200,[620,244,'middle'],'sus (60 V)','jos (GND)');
+out+=part2('ZD1','62V','zd',700,140,700,200,[700,224,'middle'],'catod (60 V)','anod (GND)');
+out+=part2('R4','220Ω','r',840,250,900,250,[870,276,'middle'],'spre OUT','spre ADJ / sarcină');
+out+=part2('R7','6,8MΩ','r',930,262,930,322,[916,296,'end'],'spre limitator','spre A0');
+out+=part2('R1','100Ω','r',430,566,430,626,[416,600,'end'],'spre poartă','spre D5');
+out+=part2('R2','100k','r',480,566,480,626,[494,600,'start'],'spre poartă','spre GND');
+out+=part2('R5','1k','r',620,566,620,626,[606,600,'end'],'spre bază','spre D6');
+out+=part2('R6','10k','r',660,566,660,626,[674,600,'start'],'spre bază','spre GND');
+out+=part2('VD1','1N4148','dio',730,440,730,500,[744,474,'start'],'catod (+5V)','anod (bobină −)');
+out+=part2('Rs','4,7Ω','r',810,636,860,636,[835,620,'middle'],'IN+','IN−');
+out+=part2('C3','100nF','cer',160,820,160,880,[174,856,'start'],'spre A0','spre GND');
+out+=part2('R8','100Ω','r',1200,900,1250,900,[1225,886,'middle'],'spre D8','spre buzzer');
+top+=`<text class="note" x="835" y="606" text-anchor="middle">în locul R100 de pe modul</text>`;
+
+/* ---------- fire ---------- */
+const C={red:'#E53935',blk:'#1E1E1E',org:'#F57C00',grn:'#2E9E44',lgr:'#8BC34A',blu:'#1F6FD1',cya:'#17A2B8',yel:'#F2C200',gold:'#C9A227',brn:'#8B5A2B',pur:'#7B3FB5',pink:'#D81B8C',nav:'#2A3F8F',gry:'#8C8C8C',dred:'#8E0000',teal:'#00897B',slate:'#5D6D7E',silv:'#B0B8BF',olive:'#7A8B2E',rose:'#E57373',choc:'#5D4037',vio:'#AB47BC'};
+const NET={
+  '+5V':['red','5 V din USB, prin D1 mini: siguranța convertoarelor, bobina releului.'],
+  'GND':['blk','Masa comună: D1 mini, INA226 (IN−), OLED, Q1, Q2 și minusul sursei de 60 V (−Vout al PS1).'],
+  '+3V3':['org','3,3 V de la D1 mini pentru INA226 și OLED (pull-up-urile I²C de pe module ajung astfel la 3,3 V).'],
+  '5V_F':['rose','+5V după siguranța F1 de 0,5 A: intrările +Vin ale celor două convertoare și C1.'],
+  'SW_N':['choc','−Vin al convertoarelor, comutat la GND de Q1. Cu Q1 blocat, sursa de 60 V e oprită.'],
+  'HV_MID':['pink','Punctul de mijloc al seriei: +Vout PS1 la −Vout PS2 (~30 V).'],
+  'HV60':['dred','~60 V: +Vout PS2, filtrat de C2, descărcat de R3, protejat de ZD1, spre intrarea limitatorului.'],
+  'LIM':['gold','Ieșirea OUT a LR12 spre rezistorul de 220 Ω care fixează curentul.'],
+  'HVI':['pur','Ieșirea cu curent limitat (~5,5 mA): ADJ al LR12, spre COM1 al releului și spre divizorul de tensiune.'],
+  'E1':['silv','Electrodul E1: NC1 și NO2 ale releului (legare în cruce).'],
+  'E2':['slate','Electrodul E2: NO1 și NC2 ale releului.'],
+  'RET':['cya','Întoarcerea curentului: COM2 al releului spre IN+ al INA226 și prin șuntul de 4,7 Ω la GND.'],
+  'START':['grn','D5 (GPIO14) spre poarta lui Q1, prin 100 Ω: 1 = sursa de 60 V pornită.'],
+  'GATE':['lgr','Poarta lui Q1, cu 100k spre GND ca să rămână blocat la pornire.'],
+  'POL':['teal','D6 (GPIO12) spre baza lui Q2, prin 1k: comandă releul de polaritate.'],
+  'BASE':['nav','Baza lui Q2, cu 10k spre GND.'],
+  'COIL':['brn','Minusul bobinei releului spre colectorul lui Q2, cu dioda 1N4148 spre +5V.'],
+  'SCL':['yel','D1 (GPIO5) spre SCL la INA226 și OLED.'],
+  'SDA':['blu','D2 (GPIO4) spre SDA la INA226 și OLED.'],
+  'VSENSE':['olive','Tensiunea după limitator prin 6,8 MΩ spre A0, cu 100 nF la GND.'],
+  'BUZ':['vio','D8 (GPIO15) prin 100 Ω la buzzerul piezo.'],
+  'BTN':['gry','D3 (GPIO0) la butonul Start/Stop; celălalt capăt la GND.'],
+};
+const W=[
+  // alimentare
+  ['+5V','D.5V','RAIL:5V@340'],['GND','D.G','RAIL:G@310'],['+3V3','D.3V3','RAIL:3V3@340'],
+  ['GND','RAIL:G@1430','RAIL:G2@1430',[[1448,690]]],
+  ['+5V','F1.b','RAIL:5V@230:u'],
+  ['5V_F','F1.a','PS1.VIp'],['5V_F','F1.a','PS2.VIp',[[300,240],[410,240]]],['5V_F','F1.a','C1.a',[[262,248]]],
+  ['GND','C1.b','RAIL:G@300:u'],
+  ['SW_N','Q1.D','PS1.VIm',[[450,548],[520,548],[520,352],[130,346]]],
+  ['SW_N','Q1.D','PS2.VIm',[[450,552],[530,552],[530,346],[350,290]]],
+  ['GND','Q1.S','RAIL:G@500',[[470,540],[500,470]]],
+  // sursa de 60 V
+  ['GND','PS1.VOm','RAIL:G@70:u',[[110,72],[58,140]]],
+  ['HV_MID','PS1.VOp','PS2.VOm',[[280,70]]],
+  ['HV60','PS2.VOp','C2.a',[[500,72]]],['HV60','C2.a','R3.a'],['HV60','R3.a','ZD1.a'],['HV60','ZD1.a','U3.IN',[[740,100]]],
+  ['GND','C2.b','RAIL:G@540:u'],['GND','R3.b','RAIL:G@620:u'],['GND','ZD1.b','RAIL:G@700:u'],
+  ['LIM','U3.OUT','R4.a'],
+  ['HVI','U3.ADJ','R4.b',[[800,282],[920,276]]],
+  ['HVI','R4.b','K1.COM1',[[930,226],[945,60],[980,52]]],
+  ['HVI','R4.b','R7.a'],
+  ['VSENSE','R7.b','D.A0',[[930,350],[600,420],[340,800],[160,800]]],
+  ['VSENSE','D.A0','C3.a'],['GND','C3.b','RAIL:G2@160'],
+  // releu si electrozi
+  ['E1','K1.NC1','X1.E1',[[1018,40],[1200,44]]],['E1','K1.NO2','X1.E1'],
+  ['E2','K1.NO1','X1.E2',[[1056,34],[1210,60]]],['E2','K1.NC2','X1.E2',[[1132,50],[1206,150]]],
+  ['RET','K1.COM2','U2.INP',[[1094,46],[1210,240],[1180,340],[810,560]]],
+  ['RET','U2.INP','Rs.a'],['GND','U2.INM','Rs.b'],['GND','U2.INM','RAIL:G@880',[[880,560]]],['GND','U2.VBS','U2.INM',[[910,660],[860,660]]],
+  ['+5V','K1.A1','RAIL:5V@990:u'],
+  ['COIL','K1.A2','Q2.C',[[1060,300],[760,330],[640,540],[605,560]]],
+  ['+5V','VD1.a','RAIL:5V@730'],['COIL','VD1.b','Q2.C',[[730,540],[605,550]]],
+  // comenzi
+  ['START','D.D5','R1.b',[[220,800],[430,800]]],['GATE','R1.a','Q1.G'],['GATE','R2.a','Q1.G',[[480,546],[430,546]]],['GND','R2.b','RAIL:G2@480'],
+  ['POL','D.D6','R5.b',[[250,812],[620,812]]],['BASE','R5.a','Q2.B'],['BASE','R6.a','Q2.B',[[660,546],[620,546]]],['GND','R6.b','RAIL:G2@660'],
+  ['GND','Q2.E','RAIL:G2@700',[[635,546],[700,700]]],
+  // I2C
+  ['SCL','D.D1','U2.SCL',[[190,612],[560,612],[700,880],[860,880]]],
+  ['SDA','D.D2','U2.SDA',[[220,620],[570,620],[710,890],[890,890]]],
+  ['SCL','U2.SCL','U4.SCL',[[860,900],[1100,900]]],['SDA','U2.SDA','U4.SDA',[[890,910],[1130,910]]],
+  ['+3V3','U2.VCC','RAIL:3V3@800'],['GND','U2.GND','RAIL:G2@830'],
+  ['+3V3','U4.VCC','RAIL:3V3@1070'],['GND','U4.GND','RAIL:G2@1040'],
+  // buzzer si buton
+  ['BUZ','D.D8','R8.a',[[310,830],[700,930],[1180,930]]],['BUZ','R8.b','BZ.P'],['GND','BZ.M','RAIL:G2@1312'],
+  ['BTN','D.D3','S1.A',[[250,600],[1100,580],[1366,620]]],['GND','S1.B','RAIL:G2@1394'],
+];
+const DV={u:[0,-1],d:[0,1],l:[-1,0],r:[1,0]};
+function pt(ref){if(ref.startsWith('RAIL:'))return railPin(ref);const p=P[ref];if(!p)throw new Error('pin lipsă: '+ref);return p;}
+function curve(a,b,via=[]){
+  const pts=[[a.x,a.y],...via,[b.x,b.y]],n=pts.length-1,T=[];
+  const seg=(i,j)=>Math.hypot(pts[j][0]-pts[i][0],pts[j][1]-pts[i][1]);
+  for(let i=0;i<=n;i++){
+    if(i===0){const k=Math.min(110,Math.max(18,seg(0,1)*.5));T.push([DV[a.d][0]*k*3,DV[a.d][1]*k*3]);}
+    else if(i===n){const k=Math.min(110,Math.max(18,seg(n-1,n)*.5));T.push([-DV[b.d][0]*k*3,-DV[b.d][1]*k*3]);}
+    else T.push([(pts[i+1][0]-pts[i-1][0])/2,(pts[i+1][1]-pts[i-1][1])/2]);
+  }
+  let d=`M${pts[0][0]},${pts[0][1]}`;
+  for(let i=0;i<n;i++)d+=` C${(pts[i][0]+T[i][0]/3).toFixed(1)},${(pts[i][1]+T[i][1]/3).toFixed(1)} ${(pts[i+1][0]-T[i+1][0]/3).toFixed(1)},${(pts[i+1][1]-T[i+1][1]/3).toFixed(1)} ${pts[i+1][0]},${pts[i+1][1]}`;
+  return d;
+}
+function shade(hex,f){const n=parseInt(hex.slice(1),16);return `rgb(${Math.round((n>>16)*f)},${Math.round((n>>8&255)*f)},${Math.round((n&255)*f)})`;}
+
+let wires='',ends='';const rows=[],count={};
+W.forEach(([net,ra,rb,via,thick],i)=>{
+  const a=pt(ra),b=pt(rb),col=C[NET[net][0]];
+  const o=col===C.blk?'#6A6A6A':shade(col,.62);
+  const d=curve(a,b,via||[]),w=thick?6:4;
+  count[net]=(count[net]||0)+1;
+  wires+=`<g class="wire" data-net="${esc(net)}"><path d="${d}" stroke="${o}" stroke-width="${w+3}"/><path d="${d}" stroke="${col}" stroke-width="${w}"/><path d="${d}" stroke="transparent" stroke-width="16"/></g>`;
+  for(const p of [a,b])ends+=`<circle class="lead" data-net="${esc(net)}" cx="${p.x}" cy="${p.y}" r="4" fill="${col}" stroke="${o}" stroke-width="1.5" pointer-events="none"/>`;
+  rows.push({net,a:a.name,b:b.name,col,thick});
+});
+svg.innerHTML=out+wires+ends+top;
+
+const pinNets={};
+W.forEach(([net,ra,rb])=>{for(const r of [ra,rb])if(!r.startsWith('RAIL:'))(pinNets[r]??=new Set()).add(net);});
+const info=document.getElementById('info'),tb=document.querySelector('#tbl tbody');
+function show(net){
+  svg.classList.toggle('focus',!!net);
+  svg.querySelectorAll('.wire,.lead').forEach(e=>e.classList.toggle('on',e.dataset.net===net));
+  tb.querySelectorAll('tr').forEach(r=>r.classList.toggle('hl',r.dataset.net===net));
+  if(!net){info.innerHTML='<span>Atinge un fir sau un pin ca să vezi rețeaua.</span>';return;}
+  const [c,desc]=NET[net],pins=new Set();
+  rows.filter(r=>r.net===net).forEach(r=>{pins.add(r.a);pins.add(r.b);});
+  info.innerHTML=`<span class="sw" style="background:${C[c]}"></span><b>${esc(net)}</b><span>${esc(desc)}</span><span class="ends">${[...pins].map(esc).join(' · ')}</span><button class="clr" type="button" id="clr">Arată tot</button>`;
+  document.getElementById('clr').onclick=()=>{delete svg.dataset.lock;show(null);};
+}
+svg.addEventListener('pointerover',e=>{const w=e.target.closest('.wire');if(w&&!svg.dataset.lock)show(w.dataset.net);});
+svg.addEventListener('pointerleave',()=>{if(!svg.dataset.lock)show(null);});
+svg.addEventListener('click',e=>{
+  const w=e.target.closest('.wire'),p=e.target.closest('.pin');
+  let net=w?.dataset.net;
+  if(!net&&p){const s=pinNets[p.dataset.pin];if(s)net=[...s][0];}
+  if(net){svg.dataset.lock='1';show(net);}else{delete svg.dataset.lock;show(null);}
+});
+const seen={},order=Object.keys(NET);
+tb.innerHTML=rows.slice().sort((x,y)=>order.indexOf(x.net)-order.indexOf(y.net)).map(r=>{
+  seen[r.net]=(seen[r.net]||0)+1;
+  return `<tr data-net="${esc(r.net)}"><td class="n"><span class="sw" style="background:${r.col}"></span> ${esc(r.net)}</td><td>${seen[r.net]}/${count[r.net]}${r.thick?' · gros':''}</td><td class="c">${esc(r.a)}</td><td class="c">${esc(r.b)}</td></tr>`;
+}).join('');
+tb.addEventListener('click',e=>{const r=e.target.closest('tr');if(r){svg.dataset.lock='1';show(r.dataset.net);document.querySelector('.stage').scrollIntoView({behavior:'smooth',block:'center'});}});
+addEventListener('claude:export',e=>e.detail.setRows('#tbl',rows.map(r=>({'Rețea':r.net,'De la':r.a,'La':r.b}))));
+}
+</script>
+</body>
+</html>
